@@ -1,0 +1,464 @@
+:root {
+  color-scheme: dark;
+
+  /* Цвета из Figma */
+  --bg: #0b0820;
+  --surface: #151031;
+  --grid: #1b1542;
+  --field-grid: #3b3180;
+  --violet: #8f3dff;
+  --lilac: #c7a4ff;
+  --blue: #2a6bff;
+  --cyan: #38c6ff;
+  --pink: #ff5c9a;
+  --line: #342c66;
+  --text: #f1edff;
+  --text-muted: #a9a1d6;
+
+  --glow-violet: 0 0 8px rgb(143 61 255 / 0.7), 0 0 28px rgb(143 61 255 / 0.5);
+  --glow-blue: 0 0 8px rgb(42 107 255 / 0.7), 0 0 28px rgb(42 107 255 / 0.5);
+  --glow-pink: 0 0 8px rgb(255 92 154 / 0.7), 0 0 28px rgb(255 92 154 / 0.5);
+
+  --display: 'Fira Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Golos Text', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: #060412;
+  color: var(--text);
+  font: 400 17px/26px var(--body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Экран телефона: на широком мониторе остаётся колонкой по центру */
+.screen {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 430px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.screen--history {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
+  background: var(--surface);
+}
+
+/* Текст */
+.logo {
+  font: 800 88px/88px var(--display);
+  font-size: min(88px, 22.5vw);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--lilac);
+  text-shadow: var(--glow-violet);
+}
+
+.title {
+  font: 800 44px/44px var(--display);
+}
+
+.outcome {
+  font-size: min(60px, 15.4vw);
+  line-height: 64px;
+  text-transform: uppercase;
+}
+
+.outcome--victory {
+  color: var(--lilac);
+  text-shadow: var(--glow-violet);
+}
+
+.outcome--defeat {
+  color: var(--pink);
+  text-shadow: var(--glow-pink);
+}
+
+.caption {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text-muted);
+}
+
+.big-number,
+.number {
+  font: 800 48px/44px var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.number {
+  font-size: 32px;
+  line-height: 32px;
+}
+
+.big-number--defeat {
+  color: var(--pink);
+}
+
+/* Кнопки */
+.icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.button {
+  width: 100%;
+  min-height: 60px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #fff;
+  transition: filter 0.15s, opacity 0.15s;
+}
+
+.button:active {
+  filter: brightness(0.85);
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.button--primary {
+  background: var(--violet);
+  box-shadow: var(--glow-violet);
+}
+
+.button--attack {
+  background: var(--blue);
+  box-shadow: var(--glow-blue);
+}
+
+.button--secondary {
+  border: 2px solid var(--violet);
+  background: var(--surface);
+  color: var(--text);
+}
+
+@media (hover: hover) {
+  .button:not(:disabled, :active):hover {
+    filter: brightness(1.12);
+  }
+}
+
+.small-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+  padding: 0 20px calc(24px + env(safe-area-inset-bottom));
+}
+
+/* Поле и тетрадный лист */
+.paper {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
+}
+
+.paper__sheet {
+  --cell: min((100cqw - 30px) / var(--cols), (100cqh - 32px) / var(--rows), 22px);
+  position: relative;
+  width: calc(var(--cell) * var(--cols));
+  height: calc(var(--cell) * var(--rows));
+}
+
+/* Лист шире экрана на целое число клеток, лишнее обрезает .screen */
+.paper__sheet::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--cell) * -60);
+  z-index: -1;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / var(--cell) var(--cell),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / var(--cell) var(--cell);
+  pointer-events: none;
+}
+
+.field {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.field path {
+  vector-effect: non-scaling-stroke;
+}
+
+.field__cells {
+  fill: var(--surface);
+  stroke: var(--field-grid);
+  stroke-width: 1px;
+}
+
+.field__painted {
+  fill: var(--violet);
+  filter: drop-shadow(0 0 0.35px var(--violet));
+}
+
+.field__fresh {
+  fill: var(--cyan);
+  filter: drop-shadow(0 0 0.35px var(--cyan));
+  animation: paint 0.45s ease-out;
+}
+
+.field__outline {
+  fill: none;
+  stroke: var(--lilac);
+  stroke-width: 2.5px;
+  stroke-linecap: square;
+  filter: drop-shadow(0 0 0.35px var(--violet));
+}
+
+@keyframes paint {
+  from {
+    opacity: 0;
+  }
+}
+
+.field--small {
+  width: 90px;
+  height: 90px;
+}
+
+.field--small .field__cells {
+  stroke-width: 0.5px;
+}
+
+.field--small .field__outline {
+  stroke-width: 1.25px;
+}
+
+.field--small path {
+  filter: none;
+}
+
+/* Меню */
+.menu-header {
+  display: flex;
+  flex-direction: column;
+  padding: calc(20px + env(safe-area-inset-top)) 20px 0;
+}
+
+.menu-header .small-button {
+  align-self: flex-end;
+  margin-bottom: 12px;
+}
+
+/* Игра */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  padding: calc(18px + env(safe-area-inset-top)) 20px 16px;
+  border-bottom: 2px solid var(--violet);
+  background: var(--surface);
+}
+
+.game-header__score {
+  text-align: right;
+}
+
+.exit-button {
+  align-self: flex-start;
+  margin: 18px 20px 0;
+}
+
+/* Попапы */
+.modal {
+  width: min(350px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 20px;
+  border: 1.5px solid var(--violet);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--glow-violet);
+}
+
+.modal--top {
+  margin-top: min(12vh, 120px);
+}
+
+.modal::backdrop {
+  background: rgb(11 8 32 / 0.7);
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.modal--centered {
+  text-align: center;
+}
+
+.modal--centered .modal__header {
+  justify-content: center;
+}
+
+.modal__body {
+  display: grid;
+  gap: 16px;
+}
+
+.modal__body p {
+  white-space: pre-line;
+}
+
+.number-input {
+  width: 100%;
+  height: 92px;
+  padding: 0 12px;
+  border: 2px solid var(--cyan);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--cyan);
+  caret-color: var(--cyan);
+  font: 800 72px/72px var(--display);
+  text-align: center;
+}
+
+/* Рамка и так показывает фокус */
+.number-input:focus-visible {
+  outline: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 0 16px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.option[aria-pressed='true'] {
+  border-color: var(--violet);
+}
+
+/* История */
+.history-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: calc(16px + env(safe-area-inset-top)) 20px 12px 8px;
+}
+
+.history-list {
+  padding: 0 20px calc(24px + env(safe-area-inset-bottom));
+  list-style: none;
+}
+
+.history-row {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.history-row__outcome {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.history-row__outcome--defeat {
+  color: var(--pink);
+}
+
+.history-row__time {
+  text-align: right;
+}
+
+.empty {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: 0 20px 80px;
+}
+
+.empty p {
+  margin-bottom: 12px;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
