@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useI18n } from '../i18n'
+import { onlyDigits } from '../services/digits'
 import { Button } from './Button'
 import { Modal } from './Modal'
 
@@ -8,9 +9,6 @@ interface Props {
   onConfirm: (amount: number) => void
   onClose: () => void
 }
-
-/** Оставляет только цифры, без нулей в начале. */
-const onlyDigits = (text: string) => text.replace(/\D/g, '').replace(/^0+/, '').slice(0, 4)
 
 export function AttackModal({ cellsLeft, onConfirm, onClose }: Props) {
   const { t } = useI18n()

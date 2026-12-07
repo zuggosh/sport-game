@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { FieldSizeModal } from './components/FieldSizeModal'
 import { LanguageContext, loadLanguage, saveLanguage } from './i18n'
 import { GameScreen } from './screens/GameScreen'
 import { HistoryScreen } from './screens/HistoryScreen'
@@ -16,6 +17,7 @@ function firstScreen(): Screen {
 export function App() {
   const [language, setLanguage] = useState(loadLanguage)
   const [screen, setScreen] = useState(firstScreen)
+  const [choosingSize, setChoosingSize] = useState(false)
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -23,13 +25,17 @@ export function App() {
   }, [language])
 
   const openMenu = () => setScreen({ name: 'menu' })
-  const startGame = () => setScreen({ name: 'game', session: createSession(Date.now()) })
+  const askSize = () => setChoosingSize(true)
+  const startGame = (cellCount: number) => {
+    setChoosingSize(false)
+    setScreen({ name: 'game', session: createSession(cellCount, Date.now()) })
+  }
 
   return (
     <LanguageContext value={language}>
       {screen.name === 'menu' && (
         <MenuScreen
-          onStart={startGame}
+          onStart={askSize}
           onHistory={() => setScreen({ name: 'history' })}
           onLanguageChange={setLanguage}
         />
@@ -37,7 +43,8 @@ export function App() {
       {screen.name === 'game' && (
         <GameScreen key={screen.session.id} initialSession={screen.session} onExit={openMenu} />
       )}
-      {screen.name === 'history' && <HistoryScreen onBack={openMenu} onStart={startGame} />}
+      {screen.name === 'history' && <HistoryScreen onBack={openMenu} onStart={askSize} />}
+      {choosingSize && <FieldSizeModal onStart={startGame} onClose={() => setChoosingSize(false)} />}
     </LanguageContext>
   )
 }

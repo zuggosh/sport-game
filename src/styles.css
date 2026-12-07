@@ -407,6 +407,63 @@ button {
   border-color: var(--violet);
 }
 
+/* Размер поля */
+.size-options {
+  display: flex;
+  gap: 10px;
+}
+
+.size-option {
+  flex: 1;
+  height: 60px;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.size-option[aria-pressed='true'] {
+  border-color: var(--lilac);
+  background: var(--violet);
+  color: #fff;
+}
+
+.size-input {
+  width: 100%;
+  height: 60px;
+  padding: 0 12px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--cyan);
+  caret-color: var(--cyan);
+  font: 800 32px/32px var(--display);
+  text-align: center;
+}
+
+.size-input:placeholder-shown {
+  font: 400 17px/32px var(--body);
+}
+
+.size-input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.size-input:focus-visible,
+.size-input:not(:placeholder-shown) {
+  border-color: var(--cyan);
+  outline: none;
+}
+
+.size-input[aria-invalid='true'] {
+  border-color: var(--pink);
+}
+
+.caption--error {
+  color: var(--pink);
+}
+
 /* История */
 .history-header {
   display: flex;
@@ -454,6 +511,35 @@ button {
 .empty p {
   margin-bottom: 12px;
   color: var(--text-muted);
+}
+
+/* Узкие телефоны: счёт вида 1000/1000 должен помещаться */
+@media (max-width: 374px) {
+  .title:not(.outcome) {
+    font-size: 36px;
+  }
+
+  .big-number {
+    font-size: 38px;
+  }
+
+  .game-header .caption {
+    font-size: 13px;
+  }
+
+  .history-row {
+    grid-template-columns: 64px 1fr auto;
+    gap: 12px;
+  }
+
+  .history-row .number {
+    font-size: 28px;
+  }
+
+  .history-row .field--small {
+    width: 64px;
+    height: 64px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

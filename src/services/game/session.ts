@@ -15,10 +15,10 @@ export interface GameSession {
   finishedAt: number | null
 }
 
-export function createSession(now: number): GameSession {
+export function createSession(cellCount: number, now: number): GameSession {
   return {
     id: `${now}-${Math.random().toString(36).slice(2, 8)}`,
-    field: createField(GAME_CONFIG.cellCount, GAME_CONFIG.fieldGenerator),
+    field: createField(cellCount, GAME_CONFIG.fieldGenerator),
     painted: 0,
     lastAttack: 0,
     startedAt: now,

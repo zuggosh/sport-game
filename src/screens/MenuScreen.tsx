@@ -15,7 +15,7 @@ interface Props {
 
 export function MenuScreen({ onStart, onHistory, onLanguageChange }: Props) {
   const { t, name, language } = useI18n()
-  const [field] = useState(() => createField(GAME_CONFIG.cellCount, GAME_CONFIG.fieldGenerator))
+  const [field] = useState(() => createField(GAME_CONFIG.cellCountOptions[0], GAME_CONFIG.fieldGenerator))
   const [choosingLanguage, setChoosingLanguage] = useState(false)
 
   return (
@@ -31,7 +31,7 @@ export function MenuScreen({ onStart, onHistory, onLanguageChange }: Props) {
           <Icon name="down" />
         </button>
         <h1 className="logo">{t.appName}</h1>
-        <p>{t.tagline(GAME_CONFIG.durationMs / 60_000, GAME_CONFIG.cellCount)}</p>
+        <p>{t.tagline(GAME_CONFIG.durationMs / 60_000)}</p>
       </header>
 
       <FieldOnPaper field={field} painted={Math.round(field.cells.length * 0.6)} />

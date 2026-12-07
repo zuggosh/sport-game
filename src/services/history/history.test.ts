@@ -12,8 +12,8 @@ beforeEach(() => {
 })
 
 it('сохраняет законченные игры один раз, новые сверху', () => {
-  const lost = tick(attack(createSession(0), 100, 5), 30 * 60_000)
-  const won = attack(createSession(5_000_000), 200, 5_060_000)
+  const lost = tick(attack(createSession(200, 0), 100, 5), 30 * 60_000)
+  const won = attack(createSession(200, 5_000_000), 200, 5_060_000)
   saveToHistory(lost)
   saveToHistory(won)
   saveToHistory(won)
@@ -26,7 +26,7 @@ it('сохраняет законченные игры один раз, новы
 })
 
 it('не сохраняет прерванную игру', () => {
-  saveToHistory(attack(createSession(0), 100, 5))
+  saveToHistory(attack(createSession(200, 0), 100, 5))
   expect(loadHistory()).toEqual([])
 })
 

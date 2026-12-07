@@ -1,11 +1,17 @@
 export const ru = {
   appName: 'В клетку',
-  tagline: (minutes: number, cells: number) => `${minutes} минут, чтобы закрасить ${cells} клеточек`,
+  tagline: (minutes: number) => `${minutes} минут, чтобы закрасить всё поле`,
   startWorkout: 'Начать тренировку',
   history: 'История',
   language: 'Язык',
   close: 'Закрыть',
   back: 'Назад',
+
+  sizeTitle: 'Размер поля',
+  sizeQuestion: 'Сколько клеточек будет в поле?',
+  customSize: 'Своё число',
+  sizeLimits: (min: number, max: number) => `От ${min} до ${max}`,
+  start: 'Начать',
 
   timeLeft: 'Осталось времени',
   cellsPainted: 'Закрашено клеточек',
