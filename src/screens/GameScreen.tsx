@@ -5,6 +5,7 @@ import { FieldOnPaper } from '../components/FieldView'
 import { Icon } from '../components/Icon'
 import { Modal } from '../components/Modal'
 import { useNow } from '../hooks/useNow'
+import { useWakeLock } from '../hooks/useWakeLock'
 import { useI18n } from '../i18n'
 import { formatElapsed, formatRemaining } from '../services/format'
 import { clearActiveSession, saveActiveSession } from '../services/game/activeSession'
@@ -26,6 +27,8 @@ export function GameScreen({ initialSession, onExit }: Props) {
   const session = tick(saved, now)
   const { field, painted, outcome } = session
   const total = field.cells.length
+
+  useWakeLock(outcome === null)
 
   useEffect(() => {
     if (outcome) {
